@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04020c">
+  <title>Assistente de configuração — ShareNOUVA</title>
+  <meta name="description" content="Prepara o ShareNOUVA para Docker, Podman, Kubernetes ou uma VM Linux em minutos.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="wizard.js" defer></script>
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="./" style="color:inherit;text-decoration:none">
+      <svg class="logo-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="lc"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".5" stop-color="#8b5cff"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+        </defs>
+        <ellipse cx="32" cy="32" rx="29" ry="11" fill="none" stroke="url(#lr)" stroke-width="2.2" transform="rotate(-28 32 32)"/>
+        <g class="rays" fill="#ffd9a0"><path d="M32 4 L34.2 27 L32 30 L29.8 27Z"/><path d="M32 60 L34.2 37 L32 34 L29.8 37Z"/><path d="M4 32 L27 29.8 L30 32 L27 34.2Z"/><path d="M60 32 L37 29.8 L34 32 L37 34.2Z"/></g>
+        <circle cx="32" cy="32" r="14" fill="url(#lc)"/><circle cx="32" cy="32" r="4.2" fill="#fff"/>
+      </svg>
+      <span class="word">Share<b>NOUVA</b></span>
+    </a>
+    <a class="pill" href="./">← Apresentação e guias rápidos</a>
+  </header>
+
+  <section class="hero">
+    <h1>Prepara a tua <span class="grad">supernova</span></h1>
+    <p>Escolhe onde o ShareNOUVA vai viver. Responde a umas perguntas e recebes os ficheiros prontos a usar: Docker Compose, Docker, Podman, Kubernetes ou uma VM / LXC Linux.</p>
+    <p class="privacy">🔒 Tudo é gerado aqui no teu navegador. Nada é enviado para lado nenhum, incluindo as palavras-passe.</p>
+  </section>
+
+  <main class="layout">
+    <form id="form" class="steps" autocomplete="off" novalidate></form>
+    <aside class="output">
+      <div class="out-card">
+        <div class="out-head">
+          <div class="score" id="score"></div>
+          <button class="btn btn-primary" id="dl-all" type="button">⬇ Transferir pacote (.zip)</button>
+        </div>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div class="code-wrap">
+          <button class="btn btn-sm copy" id="copy" type="button">Copiar</button>
+          <button class="btn btn-sm dl" id="dl-one" type="button">⬇</button>
+          <pre id="code"><code></code></pre>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">ShareNOUVA · os teus ficheiros, a brilhar em rede ✦</footer>
+</body>
+</html>

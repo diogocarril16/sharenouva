@@ -1,0 +1,29 @@
+# ✦ ShareNOUVA — serviço Quadlet para Podman 4.4+ (rootless)
+# Instalar:  copia para ~/.config/containers/systemd/  (ou /etc/containers/systemd/ como root)
+#            systemctl --user daemon-reload && systemctl --user start sharenouva
+#            loginctl enable-linger "$USER"     # continuar a correr sem sessão iniciada
+# Palavra-passe inicial do admin:  podman logs sharenouva
+[Unit]
+Description=ShareNOUVA — partilha de ficheiros em rede
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=sharenouva
+Image=ghcr.io/diogocarril16/sharenouva:latest
+PublishPort=8080:8080
+Volume=sharenouva-data:/data
+Volume=sharenouva-files:/srv/files
+Environment=TZ=Europe/Lisbon
+ReadOnly=true
+Tmpfs=/tmp
+NoNewPrivileges=true
+DropCapability=ALL
+AutoUpdate=registry
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+{
+  "name": "sharenouva",
+  "version": "1.0.0",
+  "description": "ShareNOUVA — partilha de ficheiros em rede, segura e bonita. Tema supernova.",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "license": "MIT"
+}

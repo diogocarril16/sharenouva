@@ -1,0 +1,11 @@
+data
+node_modules
+.git
+.github
+.claude
+docs
+deploy
+*.md
+LICENSE
+Dockerfile
+docker-compose.yml

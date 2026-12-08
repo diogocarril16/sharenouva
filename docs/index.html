@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04020c">
+  <title>ShareNOUVA — os teus ficheiros, a brilhar em rede</title>
+  <meta name="description" content="Partilha de ficheiros em rede, bonita e segura, para correres em casa ou na empresa. Instala em 2 minutos com Docker, Podman ou num NAS.">
+  <meta property="og:title" content="ShareNOUVA — os teus ficheiros, a brilhar em rede">
+  <meta property="og:description" content="Partilha de ficheiros bonita e segura: 2FA, gestão de utilizadores, links públicos, ZIPs sem limite. Instala em 2 minutos.">
+  <meta property="og:image" content="img/files.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+    <canvas id="stars"></canvas>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#topo" aria-label="ShareNOUVA, início">
+      <svg class="logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="lc"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="#ffe7a8"/><stop offset=".55" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d8b" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38e1ff"/><stop offset=".5" stop-color="#8b5cff"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient>
+        </defs>
+        <ellipse cx="32" cy="32" rx="29" ry="11" fill="none" stroke="url(#lr)" stroke-width="2.2" transform="rotate(-28 32 32)"/>
+        <g class="rays" fill="#ffd9a0"><path d="M32 4 L34.2 27 L32 30 L29.8 27Z"/><path d="M32 60 L34.2 37 L32 34 L29.8 37Z"/><path d="M4 32 L27 29.8 L30 32 L27 34.2Z"/><path d="M60 32 L37 29.8 L34 32 L37 34.2Z"/></g>
+        <circle cx="32" cy="32" r="14" fill="url(#lc)"/><circle cx="32" cy="32" r="4.2" fill="#fff"/>
+      </svg>
+      <span class="word">Share<b>NOUVA</b></span>
+    </a>
+    <nav class="links" aria-label="Secções">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#seguranca">Segurança</a>
+      <a href="#instalar">Instalar</a>
+      <a class="gh" href="https://github.com/diogocarril16/sharenouva" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <!-- ============================================================ HERO -->
+    <section class="hero">
+      <p class="eyebrow">Partilha de ficheiros em rede · open source · sem nuvem de terceiros</p>
+      <h1>Os teus ficheiros,<br><span class="grad">a brilhar em rede.</span></h1>
+      <p class="lead">O ShareNOUVA transforma um PC, um servidor ou um NAS num espaço de ficheiros bonito, rápido e seguro para a família, os amigos ou a equipa. Tu controlas quem entra, o que vê e o que pode fazer.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="#instalar">Instalar em 2 minutos</a>
+        <a class="btn btn-lg" href="#galeria">Ver por dentro</a>
+      </div>
+      <div class="oneliner">
+        <span class="ol-label">Já tens Docker? É só isto:</span>
+        <div class="code-line"><code id="ol-code">docker run -d --name sharenouva -p 8080:8080 -v sharenouva-data:/data -v sharenouva-files:/srv/files --restart unless-stopped ghcr.io/diogocarril16/sharenouva:latest</code><button class="copy" type="button" data-copy-from="ol-code">Copiar</button></div>
+      </div>
+      <figure class="shot hero-shot">
+        <div class="chrome"><i></i><i></i><i></i><span>ficheiros.casa</span></div>
+        <img src="img/files.jpg" width="2160" height="1350" alt="Vista de ficheiros do ShareNOUVA com pastas em grelha e barra lateral" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- ================================================= FUNCIONALIDADES -->
+    <section id="funcionalidades" class="section">
+      <h2 class="h2">Tudo o que precisas, <span class="grad">nada do que não precisas</span></h2>
+      <p class="sub">Feito para ser agradável de usar e fácil de gerir. Um único container, sem base de dados externa.</p>
+      <div class="features">
+        <article class="feat"><span class="fi">🗂️</span><h3>Ficheiros sem esforço</h3><p>Grelha ou lista, miniaturas, pré-visualização de imagens, vídeo, áudio, PDF e texto. Arrasta para carregar pastas inteiras, mover e organizar.</p></article>
+        <article class="feat"><span class="fi">📦</span><h3>ZIPs sem limites</h3><p>Transfere pastas inteiras num ZIP, mesmo com centenas de GB. Se a ligação cair, a transferência retoma onde ficou.</p></article>
+        <article class="feat"><span class="fi">🔗</span><h3>Links públicos</h3><p>Partilha um ficheiro ou pasta com quem não tem conta: com palavra-passe, data de expiração e limite de transferências.</p></article>
+        <article class="feat"><span class="fi">👥</span><h3>Gestão de pessoas</h3><p>Cada utilizador tem a sua pasta e as suas permissões (ver, carregar, apagar, partilhar…). Bloqueia, desbloqueia ou termina sessões num clique.</p></article>
+        <article class="feat"><span class="fi">🛡️</span><h3>2FA a sério</h3><p>Verificação em dois passos com qualquer app autenticadora. Exige-a a quem quiseres, ou configura-a tu com o QR code e trava alterações.</p></article>
+        <article class="feat"><span class="fi">📊</span><h3>Painel de comando</h3><p>Quem está ligado, quem falhou o login, que IPs estão a insistir. Auditoria completa de cada entrada, transferência e alteração.</p></article>
+        <article class="feat"><span class="fi">📱</span><h3>No telemóvel também</h3><p>A interface adapta-se a qualquer ecrã. Abre no navegador do telemóvel e já está, sem apps para instalar.</p></article>
+        <article class="feat"><span class="fi">🪶</span><h3>Leve como uma pena</h3><p>Zero dependências: só Node.js e o próprio código. Usa ~100 MB de memória e corre num Raspberry Pi, num NAS ou numa VM pequena.</p></article>
+      </div>
+    </section>
+
+    <!-- ========================================================= GALERIA -->
+    <section id="galeria" class="section">
+      <h2 class="h2">Por dentro da <span class="grad">supernova</span></h2>
+      <p class="sub">Capturas reais. Clica para ampliar.</p>
+      <div class="gallery-tabs" role="tablist" aria-label="Escolher captura">
+        <button role="tab" type="button" data-shot="photos" aria-selected="true">Ficheiros</button>
+        <button role="tab" type="button" data-shot="admin">Painel de comando</button>
+        <button role="tab" type="button" data-shot="users">Utilizadores</button>
+        <button role="tab" type="button" data-shot="user-editor">Permissões e 2FA</button>
+        <button role="tab" type="button" data-shot="share">Link público</button>
+        <button role="tab" type="button" data-shot="login">Entrada</button>
+      </div>
+      <div class="gallery">
+        <figure class="shot gallery-main">
+          <div class="chrome"><i></i><i></i><i></i><span id="gal-url">ficheiros.casa</span></div>
+          <button class="zoom" type="button" id="gal-zoom" aria-label="Ampliar captura"><img id="gal-img" src="img/photos.jpg" width="2160" height="1350" alt=""></button>
+          <figcaption id="gal-cap"></figcaption>
+        </figure>
+        <figure class="shot phone">
+          <img src="img/mobile.jpg" width="780" height="1688" alt="ShareNOUVA no telemóvel, a mostrar uma pasta de fotografias" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================= SEGURANÇA -->
+    <section id="seguranca" class="section">
+      <h2 class="h2">Escudos <span class="grad">no máximo</span></h2>
+      <p class="sub">Segurança ao nível das melhores alternativas, ligada de origem. Não tens de configurar nada para estar protegido.</p>
+      <div class="shields">
+        <div><b>Palavras-passe com scrypt</b><span>Nunca guardadas em claro, com política de tamanho mínimo.</span></div>
+        <div><b>2FA TOTP com anti-repetição</b><span>Segredo cifrado (AES-256-GCM); cada código só serve uma vez.</span></div>
+        <div><b>Bloqueios automáticos</b><span>Contas trancadas após falhas seguidas, limites por IP e banimento de IPs.</span></div>
+        <div><b>Sessões blindadas</b><span>Cookies HttpOnly e SameSite=Strict, proteção CSRF e verificação de origem.</span></div>
+        <div><b>Cada um na sua pasta</b><span>Os utilizadores ficam presos ao seu espaço, sem truques com links simbólicos.</span></div>
+        <div><b>Container endurecido</b><span>Corre sem root, com sistema de ficheiros só de leitura e sem capacidades extra.</span></div>
+        <div><b>Conteúdo isolado</b><span>Ficheiros servidos em sandbox (CSP), para que um SVG ou HTML não execute código.</span></div>
+        <div><b>Auditoria completa</b><span>Cada entrada, falha, transferência e alteração fica registada, com o IP.</span></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= INSTALAR -->
+    <section id="instalar" class="section">
+      <h2 class="h2">Instalar em <span class="grad">2 minutos</span></h2>
+      <p class="sub">Escolhe onde vai correr. Cada passo tem um botão para copiar o comando.</p>
+      <div class="platforms" role="tablist" aria-label="Plataforma">
+        <button role="tab" type="button" data-os="windows"><span>🪟</span>Windows<small>Docker Desktop</small></button>
+        <button role="tab" type="button" data-os="mac"><span>🍎</span>macOS<small>Docker Desktop</small></button>
+        <button role="tab" type="button" data-os="linux"><span>🐧</span>Linux<small>Docker</small></button>
+        <button role="tab" type="button" data-os="podman"><span>🦭</span>Podman<small>Linux · Windows · macOS</small></button>
+        <button role="tab" type="button" data-os="nas"><span>🗄️</span>NAS<small>Synology · UGREEN · Unraid · Portainer</small></button>
+        <button role="tab" type="button" data-os="more"><span>🧭</span>Outros<small>VM, Kubernetes, HTTPS</small></button>
+      </div>
+      <div id="guide" class="guide" aria-live="polite"></div>
+
+      <div class="after">
+        <div class="after-card">
+          <h3>🚀 Primeiros passos</h3>
+          <ol>
+            <li>Abre <code>http://localhost:8080</code> (ou <code>http://IP-do-servidor:8080</code> noutro PC da rede).</li>
+            <li>Entra como <b>admin</b> com a palavra-passe que apareceu nos logs. Vais escolher uma nova logo a seguir.</li>
+            <li>Em <b>Conta &amp; segurança</b>, ativa a 2FA: lês o QR code com o telemóvel e está feito.</li>
+            <li>Em <b>Utilizadores → Novo utilizador</b>, cria as contas da família ou da equipa, cada uma com a sua pasta.</li>
+          </ol>
+        </div>
+        <div class="after-card">
+          <h3>🔄 Atualizar</h3>
+          <p>Os teus ficheiros e contas ficam nos volumes; atualizar não apaga nada.</p>
+          <div class="code-line"><code id="upd-compose">docker compose pull &amp;&amp; docker compose up -d</code><button class="copy" type="button" data-copy-from="upd-compose">Copiar</button></div>
+          <p class="small">Com <code>docker run</code>: apaga o container (<code>docker rm -f sharenouva</code>), faz <code>docker pull</code> e volta a correr o mesmo comando.</p>
+        </div>
+        <div class="after-card">
+          <h3>🔒 Acesso pela internet</h3>
+          <p>Em casa, o mais simples é entrares por VPN. Se quiseres um domínio com HTTPS, o <a href="assistente.html">assistente de configuração</a> gera tudo com certificado automático (Caddy), ou atrás do teu proxy (nginx, Traefik, Nginx Proxy Manager).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= FAQ -->
+    <section id="faq" class="section narrow">
+      <h2 class="h2">Perguntas <span class="grad">frequentes</span></h2>
+      <details><summary>Esqueci-me da palavra-passe do admin que apareceu nos logs.</summary><p>Ela também fica guardada no volume de dados até a trocares: <code>docker exec sharenouva cat /data/initial-admin-password.txt</code>.</p></details>
+      <details><summary>Posso partilhar pastas que já tenho no PC ou no servidor?</summary><p>Sim. No <code>docker-compose.yml</code>, troca <code>sn-files:/srv/files</code> pelo caminho da tua pasta, por exemplo <code>D:/Partilha:/srv/files</code> no Windows ou <code>/mnt/dados:/srv/files</code> no Linux. Em Linux, a pasta tem de pertencer ao utilizador 1000 (<code>sudo chown -R 1000:1000 /mnt/dados</code>) ou defines <code>user: "UID:GID"</code> no compose.</p></details>
+      <details><summary>Quanto espaço ocupa? Funciona num Raspberry Pi?</summary><p>A imagem tem cerca de 60 MB e usa à volta de 100 MB de memória. Há versões para Intel/AMD (amd64) e ARM (arm64), por isso corre num Raspberry Pi 4/5, em Macs com chip Apple e na maioria dos NAS.</p></details>
+      <details><summary>Os meus ficheiros vão para algum lado?</summary><p>Não. O ShareNOUVA corre no teu equipamento e não fala com nenhum serviço externo. Os ficheiros ficam onde estão.</p></details>
+      <details><summary>Há limite de tamanho nos carregamentos?</summary><p>O limite é configurável em <b>Definições</b> (4 GB por omissão). Transferências e ZIPs não têm limite e podem ser retomadas.</p></details>
+      <details><summary>Como mudo a porta 8080?</summary><p>Troca o primeiro número em <code>"8080:8080"</code> (ou em <code>-p 8080:8080</code>), por exemplo <code>"9000:8080"</code>, e abre <code>http://localhost:9000</code>.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>ShareNOUVA · os teus ficheiros, a brilhar em rede ✦</span>
+    <span><a href="https://github.com/diogocarril16/sharenouva" rel="noopener">Código no GitHub</a> · <a href="assistente.html">Assistente de configuração avançada</a> · Licença MIT</span>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Captura ampliada"><img alt=""><button type="button" class="lb-close" aria-label="Fechar">✕</button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

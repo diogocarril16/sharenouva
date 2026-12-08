@@ -1,0 +1,16 @@
+body { overflow: auto; }
+.share-page { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 28px 18px 60px; }
+.share-top { width: 100%; max-width: 920px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+.share-top small { color: var(--faint); }
+.share-hero { width: 100%; max-width: 560px; text-align: center; padding: 38px 32px 32px; border-radius: 26px; position: relative;
+  background: linear-gradient(180deg, rgba(24, 18, 58, 0.74), rgba(12, 8, 32, 0.82)); backdrop-filter: blur(22px);
+  box-shadow: 0 40px 120px -30px rgba(255, 61, 139, 0.35), 0 0 0 1px rgba(190, 170, 255, 0.16); animation: rise 0.6s cubic-bezier(.2, .9, .3, 1); }
+.share-hero .orb { width: 96px; height: 96px; margin: -86px auto 18px; border-radius: 28px; display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(40, 28, 90, 0.95), rgba(16, 10, 40, 0.95)); box-shadow: 0 0 0 1px var(--line-2), 0 20px 50px -10px rgba(255, 61, 139, 0.5); }
+.share-hero .orb .ic { width: 46px; height: 46px; }
+.share-hero h1 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 6px; word-break: break-word; }
+.share-hero .meta { color: var(--muted); margin-bottom: 24px; }
+.share-hero .preview { margin: 0 0 22px; }
+.share-hero .preview img, .share-hero .preview video { max-width: 100%; max-height: 380px; border-radius: 14px; }
+.share-list { width: 100%; max-width: 920px; margin-top: 24px; }
+.share-err .orb .ic { color: var(--bad); }

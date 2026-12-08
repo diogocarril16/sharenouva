@@ -1,0 +1,30 @@
+# ✦ ShareNOUVA — https://diogocarril16.github.io/sharenouva/
+# Arrancar:                          docker compose up -d
+# Palavra-passe inicial do admin:    docker compose logs sharenouva
+# Atualizar:                         docker compose pull && docker compose up -d
+name: sharenouva
+
+services:
+  sharenouva:
+    image: ghcr.io/diogocarril16/sharenouva:latest
+    container_name: sharenouva
+    restart: unless-stopped
+    ports:
+      - "8080:8080"              # troca o primeiro número para usar outra porta
+    environment:
+      TZ: "Europe/Lisbon"
+    volumes:
+      - sn-data:/data            # contas, definições e chaves
+      - sn-files:/srv/files      # ficheiros partilhados (ou uma pasta tua, ex.: /mnt/dados:/srv/files)
+    # Endurecimento: sem root, sistema de ficheiros só de leitura, sem privilégios extra
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  sn-data:
+  sn-files:
